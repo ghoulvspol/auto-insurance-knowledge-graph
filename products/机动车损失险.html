@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>机动车损失险 - 汽车保险业务体系知识库</title>
+<link rel="icon" type="image/svg+xml" href="/auto-insurance-knowledge-graph/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/auto-insurance-knowledge-graph/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/auto-insurance-knowledge-graph/assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/auto-insurance-knowledge-graph/assets/favicon-180.png">
+<link rel="shortcut icon" href="/auto-insurance-knowledge-graph/assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Crimson+Pro:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#FFF5F5;
+  --bg2:#FEE2E2;
+  --text:#1C0A0A;
+  --text2:#7F1D1D;
+  --orange:#DC2626;
+  --orange-dark:#B91C1C;
+  --orange-light:#EF4444;
+  --orange-glow:rgba(220,38,38,.12);
+  --orange-soft:#FEE2E2;
+  --dark:#1C0A0A;
+  --dark-light:#1C0A0A;
+  --dark-mid:#4A0A0A;
+  --cream:#FFF5F5;
+  --border:#E8B4B4;
+  --card:#FFFFFF;
+  --link:#DC2626;
+  --serif:'Noto Serif SC','Crimson Pro',Georgia,'Times New Roman',serif;
+  --sans:'DM Sans',-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;
+  --sidebar-w:260px;
+}
+
+html{font-size:15px;scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  color:var(--text);
+  background:var(--bg);
+  display:flex;
+  min-height:100vh;
+  line-height:1.8;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+  width:var(--sidebar-w);
+  background:var(--dark);
+  position:fixed;top:0;left:0;bottom:0;
+  overflow-y:auto;
+  z-index:100;
+  display:flex;
+  flex-direction:column;
+}
+.sidebar-header{padding:20px 16px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.logo{
+  color:#fff;
+  font-size:17px;
+  font-weight:700;
+  text-decoration:none;
+  letter-spacing:.5px;
+  font-family:var(--serif);
+  display:block;
+}
+.logo:hover{color:var(--orange-light)}
+
+.sidebar-nav{flex:1;padding:8px 0;overflow-y:auto}
+.sidebar-nav::-webkit-scrollbar{width:4px}
+.sidebar-nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:2px}
+
+.nav-link{
+  display:block;
+  padding:6px 16px;
+  color:#cbd5e1;
+  text-decoration:none;
+  font-size:13px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  border-left:3px solid transparent;
+  transition:all .15s;
+}
+.nav-link:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav-link.active{
+  color:#fff;
+  background:rgba(180,83,9,.15);
+  border-left-color:var(--orange);
+  font-weight:600;
+}
+.nav-home{font-size:14px;padding:10px 16px;font-weight:500;margin-bottom:4px}
+.nav-changelog{
+  margin-top:auto;
+  padding:14px 16px;
+  font-size:12px;
+  color:rgba(255,255,255,.4);
+  border-top:1px solid rgba(255,255,255,.08);
+}
+.nav-changelog:hover{color:rgba(255,255,255,.7)}
+.nav-changelog.active{color:var(--orange-light)}
+.sidebar-nav{display:flex;flex-direction:column;height:100%}
+
+.nav-group{margin-bottom:2px}
+.nav-group-title{
+  padding:8px 16px;
+  color:#cbd5e1;
+  font-size:12px;
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  user-select:none;
+  transition:color .15s;
+}
+.nav-group-title:hover{color:#fff}
+.caret{
+  display:inline-block;
+  width:0;height:0;
+  border-left:5px solid #cbd5e1;
+  border-top:4px solid transparent;
+  border-bottom:4px solid transparent;
+  transition:transform .2s;
+}
+.nav-group.open .nav-group-title .caret{transform:rotate(90deg);border-left-color:#fff}
+.nav-group-title .badge{
+  margin-left:auto;
+  background:rgba(255,255,255,.1);
+  color:#cbd5e1;
+  font-size:11px;
+  padding:1px 6px;
+  border-radius:8px;
+  font-weight:400;
+}
+.nav-group-items{display:none;padding-left:8px}
+.nav-group.open .nav-group-items{display:block}
+
+.hamburger{
+  display:none;
+  position:fixed;
+  top:12px;left:12px;
+  z-index:200;
+  background:var(--dark);
+  color:#fff;
+  border:none;
+  font-size:20px;
+  padding:6px 10px;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+/* ===== MAIN ===== */
+.main{
+  margin-left:max(var(--sidebar-w), calc((100vw - 1160px) / 2));
+  flex:1;
+  position:relative;
+  max-width:1160px;
+  padding:0;
+}
+
+.main::after{
+  content:'';
+  position:fixed;
+  top:0;left:var(--sidebar-w);right:0;bottom:0;
+  pointer-events:none;
+  opacity:.03;
+  z-index:999;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ===== FAV / BOOKMARK BUTTON ===== */
+.fav-wrap{
+  position:absolute;
+  top:24px;right:48px;
+  z-index:50;
+}
+.fav-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:8px 18px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:24px;
+  color:var(--orange);
+  font-size:16px;
+  cursor:pointer;
+  transition:all .25s;
+  font-family:var(--sans);
+  box-shadow:0 2px 8px rgba(0,0,0,.04);
+}
+.fav-btn:hover{
+  border-color:var(--orange);
+  box-shadow:0 4px 16px var(--orange-glow);
+  transform:translateY(-1px);
+}
+.fav-label{
+  font-size:13px;
+  color:var(--text2);
+  font-weight:500;
+}
+.fav-btn:hover .fav-label{color:var(--orange)}
+.fav-pop{
+  display:none;
+  position:absolute;
+  right:0;top:48px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px 16px;
+  box-shadow:0 8px 32px rgba(0,0,0,.12);
+  font-size:13px;
+  min-width:240px;
+  z-index:51;
+  color:var(--text);
+  line-height:1.6;
+}
+.fav-pop.show{display:block}
+.fav-pop kbd{
+  background:var(--bg2);
+  padding:2px 7px;
+  border-radius:4px;
+  font-size:12px;
+  border:1px solid var(--border);
+  font-family:var(--sans);
+  color:var(--dark);
+  font-weight:600;
+}
+.fav-pop-copy{
+  display:block;
+  width:100%;
+  margin-top:10px;
+  padding:8px 0;
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:6px;
+  color:var(--text2);
+  font-size:12px;
+  cursor:pointer;
+  text-align:center;
+  transition:all .15s;
+  font-family:var(--sans);
+}
+.fav-pop-copy:hover{
+  border-color:var(--orange);
+  color:var(--orange);
+}
+.fav-pop-copy.copied{
+  background:#FEE2E2;
+  border-color:#FCD34D;
+  color:#DC2626;
+}
+
+@media(max-width:768px){
+  .fav-wrap{right:16px;top:12px}
+  .fav-btn{padding:6px 14px}
+  .fav-label{font-size:12px}
+}
+
+/* ===== CHANGELOG ===== */
+.article.changelog h2{
+  border-bottom-color:var(--orange);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.version{
+  display:inline-flex;
+  align-items:center;
+  background:var(--orange);
+  color:#fff;
+  font-size:13px;
+  font-weight:700;
+  padding:3px 11px;
+  border-radius:6px;
+  font-family:var(--sans);
+  letter-spacing:.3px;
+}
+.changelog-date{
+  font-size:14px;
+  color:var(--text2);
+  font-weight:500;
+  font-family:var(--sans);
+}
+.change-list{list-style:none;padding:0;margin:16px 0}
+.change-list li{
+  padding:10px 0 10px 18px;
+  position:relative;
+  border-bottom:1px solid var(--border);
+  font-size:14px;
+  line-height:1.75;
+}
+.change-list li:last-child{border-bottom:none}
+.change-list li::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:20px;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--orange);
+}
+.change-type{
+  display:inline-block;
+  font-size:11px;
+  padding:2px 8px;
+  border-radius:4px;
+  color:#fff;
+  font-weight:600;
+  margin-right:8px;
+  font-family:var(--sans);
+  vertical-align:1px;
+  letter-spacing:.2px;
+}
+.change-type.feat{background:#059669}
+.change-type.fix{background:#dc2626}
+.change-type.plan{background:#3b82f6}
+.change-list li strong{color:var(--dark);font-weight:700}
+
+/* ===== ARTICLE ===== */
+.article{max-width:820px;padding:48px 48px 80px}
+.meta{
+  font-size:13px;
+  color:var(--text2);
+  margin-bottom:16px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.type-badge{
+  font-size:11px;
+  padding:2px 8px;
+  border-radius:4px;
+  color:#fff;
+  font-weight:600;
+}
+.type-概念{background:#DC2626}
+.type-产品{background:#0E7490}
+.type-公司{background:#7C3AED}
+.type-人物{background:#BE185D}
+.type-方法{background:#059669}
+.type-素材{background:#6B6560}
+.type-索引{background:#6B6560}
+
+.article h1{
+  font-family:var(--serif);
+  font-size:28px;
+  line-height:1.3;
+  margin-bottom:24px;
+  font-weight:900;
+  color:var(--dark);
+  letter-spacing:-.5px;
+}
+.article h2{
+  font-family:var(--serif);
+  font-size:21px;
+  margin:36px 0 14px;
+  padding-bottom:8px;
+  border-bottom:2px solid var(--border);
+  font-weight:700;
+  color:var(--dark);
+}
+.article h3{
+  font-family:var(--serif);
+  font-size:17px;
+  margin:24px 0 10px;
+  font-weight:600;
+  color:var(--dark-light);
+}
+.article p{margin:10px 0}
+.article ul,.article ol{padding-left:24px;margin:10px 0}
+.article li{margin:4px 0}
+
+.article a{
+  color:var(--link);
+  text-decoration:none;
+  background:linear-gradient(to bottom,transparent 60%,var(--orange-glow) 60%);
+  transition:background .2s;
+}
+.article a:hover{background:linear-gradient(to bottom,transparent 40%,rgba(180,83,9,.2) 40%)}
+
+.article blockquote{
+  background:var(--orange-soft);
+  border-left:4px solid var(--orange);
+  padding:14px 20px;
+  margin:16px 0;
+  border-radius:0 8px 8px 0;
+  font-style:italic;
+  color:#7C2D12;
+  font-family:var(--serif);
+}
+.article blockquote p{margin:0}
+.article blockquote a{background:none;color:var(--orange)}
+.article blockquote a:hover{text-decoration:underline}
+
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+.article th,.article td{border:1px solid var(--border);padding:8px 12px;text-align:left}
+.article th{background:var(--bg2);font-weight:600;color:var(--dark)}
+.article strong{font-weight:700}
+.article hr{border:none;border-top:1px solid var(--border);margin:32px 0}
+.article code{
+  background:var(--bg2);
+  padding:2px 6px;
+  border-radius:3px;
+  font-size:13px;
+  font-family:'SF Mono',Menlo,Consolas,monospace;
+  color:#7C2D12;
+}
+
+/* ===== BACKLINKS PANEL ===== */
+.main.has-backlinks{
+  display:grid;
+  grid-template-columns:minmax(0,820px) 280px;
+  gap:0 24px;
+  max-width:1160px;
+}
+.main-content{min-width:0}
+
+.backlinks-panel{
+  grid-column:2;
+  grid-row:1/-1;
+  position:sticky;
+  top:24px;
+  max-height:calc(100vh - 48px);
+  overflow-y:auto;
+  padding:24px 0 24px 20px;
+  border-left:1px solid var(--border);
+  font-size:13px;
+  align-self:start;
+}
+.backlinks-panel::-webkit-scrollbar{width:3px}
+.backlinks-panel::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+
+.bl-panel-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:12px;
+}
+.bl-panel-title{
+  font-family:var(--serif);
+  font-size:14px;
+  font-weight:700;
+  color:var(--dark);
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.bl-count{
+  font-size:11px;
+  background:var(--bg2);
+  padding:1px 7px;
+  border-radius:10px;
+  color:var(--text2);
+  font-weight:600;
+}
+.bl-panel-actions{display:flex;gap:4px}
+.bl-action{
+  background:none;
+  border:1px solid var(--border);
+  border-radius:4px;
+  padding:2px 8px;
+  font-size:11px;
+  color:var(--text2);
+  cursor:pointer;
+  font-family:var(--sans);
+  transition:all .15s;
+}
+.bl-action:hover{border-color:var(--orange);color:var(--orange)}
+
+.bl-group{margin-bottom:4px}
+.bl-group-header{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  background:none;
+  border:none;
+  cursor:pointer;
+  padding:5px 0;
+  width:100%;
+  text-align:left;
+  font-size:13px;
+  font-family:var(--sans);
+}
+.bl-group-header:hover{background:rgba(0,0,0,.02);border-radius:4px}
+
+.bl-caret{
+  display:inline-block;
+  width:0;height:0;
+  border:4px solid transparent;
+  border-left:5px solid var(--text2);
+  transition:transform .15s;
+  flex-shrink:0;
+}
+.bl-group.open .bl-caret{transform:rotate(90deg)}
+
+.bl-source-name{
+  color:var(--dark);
+  font-weight:600;
+  flex:1;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.bl-mention-cat{
+  font-size:10px;
+  color:var(--text2);
+  background:var(--bg2);
+  padding:0 5px;
+  border-radius:8px;
+  flex-shrink:0;
+  margin-left:4px;
+}
+
+.bl-snippets{display:none;padding:4px 0 4px 14px}
+.bl-group.open .bl-snippets{display:block}
+
+.bl-snippet{
+  padding:6px 0;
+  border-bottom:1px solid var(--border);
+  line-height:1.6;
+  color:var(--text2);
+  font-size:12px;
+}
+.bl-snippet:last-child{border-bottom:none}
+.bl-go-link{
+  display:inline-block;
+  font-size:11px;
+  color:var(--link);
+  text-decoration:none;
+  padding:4px 0 2px;
+  font-weight:600;
+  transition:color .15s;
+}
+.bl-go-link:hover{color:var(--orange);text-decoration:underline}
+
+/* ===== HOMEPAGE ===== */
+.hero-section{
+  position:relative;
+  padding:72px 48px 56px;
+  max-width:900px;
+  margin:0 auto;
+}
+.hero-eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--orange);
+  margin-bottom:20px;
+  opacity:0;
+  animation:fadeUp .6s ease forwards;
+}
+.hero-eyebrow::before{content:'';width:24px;height:1px;background:var(--orange)}
+.hero-title{
+  font-family:var(--serif);
+  font-size:clamp(32px,5vw,48px);
+  font-weight:900;
+  line-height:1.25;
+  letter-spacing:-1px;
+  color:var(--dark);
+  margin-bottom:6px;
+  opacity:0;
+  animation:fadeUp .6s ease .1s forwards;
+}
+.hero-title .orange{color:var(--orange)}
+.hero-sub{
+  font-size:17px;
+  color:var(--text2);
+  line-height:1.8;
+  margin-top:16px;
+  max-width:640px;
+  font-family:var(--serif);
+  font-weight:400;
+  opacity:0;
+  animation:fadeUp .6s ease .2s forwards;
+}
+.hero-sub b{color:var(--dark);font-weight:700}
+
+.stats-row{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:0;
+  max-width:900px;
+  margin:0 auto 48px;
+  padding:0 48px;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  opacity:0;
+  animation:fadeUp .6s ease .3s forwards;
+}
+.stat-item{
+  text-align:center;
+  padding:28px 12px;
+  position:relative;
+  transition:background .3s;
+  text-decoration:none;
+  color:inherit;
+}
+.stat-item:not(:last-child)::after{
+  content:'';
+  position:absolute;
+  right:0;top:20%;
+  height:60%;
+  width:1px;
+  background:var(--border);
+}
+.stat-item:hover{background:var(--orange-glow)}
+.stat-num{
+  font-family:var(--serif);
+  font-size:42px;
+  font-weight:900;
+  color:var(--dark);
+  line-height:1;
+  margin-bottom:6px;
+  letter-spacing:-2px;
+}
+.stat-label{
+  font-size:13px;
+  color:var(--text2);
+  font-weight:500;
+  letter-spacing:.5px;
+}
+
+.main-inner{max-width:900px;padding:0 48px 80px;margin:0 auto}
+
+.nav-cards{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+  margin-bottom:56px;
+  opacity:0;
+  animation:fadeUp .6s ease .4s forwards;
+}
+.nav-card{
+  position:relative;
+  padding:28px 20px 24px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  text-decoration:none;
+  transition:all .3s cubic-bezier(.4,0,.2,1);
+  overflow:hidden;
+  display:block;
+  color:inherit;
+}
+.nav-card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:3px;
+  background:var(--orange);
+  opacity:0;
+  transition:opacity .3s;
+}
+.nav-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 32px rgba(0,0,0,.08);
+  border-color:var(--orange-light);
+}
+.nav-card:hover::before{opacity:1}
+.nav-card-icon{font-size:32px;margin-bottom:14px;display:block;line-height:1}
+.nav-card-title{
+  font-family:var(--serif);
+  font-size:16px;
+  font-weight:700;
+  color:var(--dark);
+  margin-bottom:4px;
+}
+.nav-card-sub{font-size:13px;color:var(--text2)}
+.nav-card-arrow{
+  position:absolute;
+  bottom:20px;right:20px;
+  font-size:18px;
+  color:var(--border);
+  transition:all .3s;
+}
+.nav-card:hover .nav-card-arrow{color:var(--orange);transform:translateX(4px)}
+
+.section{margin-bottom:48px}
+.section-header{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.section-line{flex:1;height:1px;background:var(--border)}
+.section-title{
+  font-family:var(--serif);
+  font-size:22px;
+  font-weight:700;
+  color:var(--dark);
+  white-space:nowrap;
+}
+.section-count{
+  font-size:12px;
+  color:var(--orange);
+  font-weight:600;
+  background:var(--orange-glow);
+  padding:3px 10px;
+  border-radius:12px;
+  white-space:nowrap;
+}
+
+.tag-cloud{display:flex;flex-wrap:wrap;gap:10px}
+.tag{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:8px 18px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:24px;
+  font-size:14px;
+  color:var(--text);
+  text-decoration:none;
+  transition:all .25s cubic-bezier(.4,0,.2,1);
+  font-weight:500;
+}
+.tag:hover{
+  border-color:var(--orange);
+  color:var(--dark);
+  box-shadow:0 4px 16px var(--orange-glow);
+  transform:translateY(-2px);
+}
+.tag-n{
+  font-size:11px;
+  font-weight:700;
+  color:#fff;
+  background:var(--orange);
+  padding:2px 8px;
+  border-radius:10px;
+  min-width:20px;
+  text-align:center;
+}
+.tag.tier-1{
+  font-size:16px;
+  padding:10px 22px;
+  font-weight:700;
+  border-color:var(--orange-light);
+  background:linear-gradient(135deg,#FFFDF5,#FFF3E8);
+}
+.tag.tier-1 .tag-n{font-size:12px;padding:3px 10px;background:var(--orange)}
+.tag.tier-2{font-size:15px;padding:9px 20px;font-weight:600}
+
+.people-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+  gap:14px;
+}
+.person-card{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:24px 16px 20px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  text-decoration:none;
+  transition:all .3s;
+  text-align:center;
+  color:inherit;
+}
+.person-card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 24px rgba(0,0,0,.06);
+  border-color:var(--orange-light);
+}
+.person-avatar{
+  width:56px;height:56px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--dark),var(--dark-light));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+  margin-bottom:12px;
+  color:var(--orange-light);
+  font-family:var(--serif);
+  font-weight:700;
+  box-shadow:0 4px 12px rgba(26,21,16,.15);
+}
+.person-name{
+  font-family:var(--serif);
+  font-size:15px;
+  font-weight:700;
+  color:var(--dark);
+  margin-bottom:4px;
+}
+.person-refs{font-size:12px;color:var(--text2)}
+
+.gold-divider{display:flex;align-items:center;gap:16px;margin:56px 0}
+.gold-divider::before,.gold-divider::after{
+  content:'';
+  flex:1;
+  height:1px;
+  background:linear-gradient(to right,transparent,var(--border),transparent);
+}
+.gold-divider-diamond{
+  width:8px;height:8px;
+  background:var(--orange);
+  transform:rotate(45deg);
+  flex-shrink:0;
+}
+
+.footer-promo{
+  position:relative;
+  overflow:hidden;
+  padding:40px;
+  background:var(--dark);
+  border-radius:20px;
+  color:#fff;
+  display:flex;
+  gap:40px;
+  align-items:center;
+}
+.footer-promo::before{
+  content:'';
+  position:absolute;
+  top:-50%;right:-20%;
+  width:400px;height:400px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(180,83,9,.15),transparent 70%);
+}
+.promo-story{flex:1;position:relative;z-index:1;min-width:0}
+.promo-story h3{
+  font-family:var(--serif);
+  font-size:20px;
+  font-weight:700;
+  margin-bottom:12px;
+  color:var(--orange-light);
+}
+.promo-story p{font-size:14px;color:rgba(255,255,255,.75);line-height:1.8;margin:8px 0}
+.promo-credit{
+  margin-top:16px !important;
+  padding-top:14px;
+  border-top:1px solid rgba(255,255,255,.12);
+  font-size:13px !important;
+}
+.promo-credit strong{color:var(--orange-light);font-weight:700}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(16px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.section{opacity:0;animation:fadeUp .5s ease forwards}
+.section:nth-child(1){animation-delay:.45s}
+.section:nth-child(2){animation-delay:.55s}
+.section:nth-child(3){animation-delay:.65s}
+.section:nth-child(4){animation-delay:.75s}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+  .main.has-backlinks{display:block}
+  .backlinks-panel{
+    position:static;
+    max-height:none;
+    overflow-y:visible;
+    border-left:none;
+    border-top:1px solid var(--border);
+    padding:24px 16px;
+    margin-top:24px;
+    max-width:820px;
+  }
+}
+
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%);transition:transform .3s}
+  .sidebar.open{transform:translateX(0)}
+  .hamburger{display:block}
+  .main{margin-left:0;max-width:100%}
+  .main::after{left:0}
+  .main.has-backlinks{display:block}
+  .article{padding:48px 16px 60px}
+  .backlinks-panel{padding:16px 12px;margin-top:16px}
+  .hero-section{padding:44px 20px 20px}
+  .hero-eyebrow{font-size:10px;margin-bottom:12px}
+  .hero-title{font-size:26px}
+  .hero-sub{font-size:14px;line-height:1.6;margin-top:10px}
+  .stats-row{padding:0 16px;margin:0 0 20px}
+  .stat-item{padding:16px 4px}
+  .stat-num{font-size:28px;letter-spacing:-1px}
+  .stat-label{font-size:11px}
+  .main-inner{padding:0 20px 60px}
+  .nav-cards{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:36px}
+  .nav-card{padding:20px 14px 18px}
+  .nav-card-icon{font-size:24px;margin-bottom:8px}
+  .nav-card-title{font-size:14px}
+  .nav-card-sub{font-size:12px}
+  .footer-promo{flex-direction:column;text-align:center;padding:28px 20px;gap:24px}
+  .people-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<button class="hamburger" aria-label="菜单" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header"><a href="/auto-insurance-knowledge-graph/index.html" class="logo">汽车保险业务体系知识库</a></div>
+  <div class="sidebar-nav">
+    <a href="/auto-insurance-knowledge-graph/index.html" class="nav-link nav-home">🏠 首页</a>
+<div class="nav-group open">
+  <div class="nav-group-title"><span class="caret"></span>索引<span class="badge">5</span></div>
+  <div class="nav-group-items">
+    <a href="/auto-insurance-knowledge-graph/index-pages/人物索引.html" class="nav-link" title="人物索引">人物索引</a>
+    <a href="/auto-insurance-knowledge-graph/index-pages/保险产品索引.html" class="nav-link" title="保险产品索引">保险产品索引</a>
+    <a href="/auto-insurance-knowledge-graph/index-pages/公司索引.html" class="nav-link" title="公司索引">公司索引</a>
+    <a href="/auto-insurance-knowledge-graph/index-pages/核心概念索引.html" class="nav-link" title="核心概念索引">核心概念索引</a>
+    <a href="/auto-insurance-knowledge-graph/index-pages/素材总览.html" class="nav-link" title="素材总览">素材总览</a>
+  </div>
+</div>
+<div class="nav-group">
+  <div class="nav-group-title"><span class="caret"></span>概念<span class="badge">18</span></div>
+  <div class="nav-group-items">
+    <a href="/auto-insurance-knowledge-graph/concepts/NCD无赔款优待.html" class="nav-link" title="NCD无赔款优待">NCD无赔款优待</a>
+    <a href="/auto-insurance-knowledge-graph/concepts/交强险.html" class="nav-link" title="交强险">交强险</a>
+    <a href="/auto-insurance-knowledge-graph/concepts/代位求偿.html" class="nav-link" title="代位求偿">代位求偿</a>
+    <a href="/auto-insurance-knowledge-graph/concepts/伤残鉴定.html" class="nav-link" title="伤残鉴定">伤残鉴定</a>
+    <a href="/auto-insurance-knowledge-graph/concepts/保险欺诈.html" class="nav-link" title="保险欺诈">保险欺诈</a>
+    <a href="/auto-insurance-knowledge-graph/concepts/保险科技.html" class="nav-link" title="保险科技">保险科技</a>
+    <a href="/auto-insurance-knowledge-graph/concepts/偿付能力.html" class="nav-link" title="偿付能力">偿付能力</a>
+    <a href="/auto-insurance-knowledge-graph/concepts/免赔额.html" class="nav-link" title="免赔额">免赔额</a>
+    <a href="/auto-insurance-knowledge-graph/concepts/再保险.html" class="nav-link" title="再保险">再保险</a>
+    <a href="/auto-insurance-knowledge-graph/concepts/商业三者险.html" class="nav-link" title="商业三者险">商业三者险</a>
+    <a href="/auto-insurance-knowledge-graph/concepts/核保.html" class="nav-link" title="核保">核保</a>
+    <a href="/auto-insurance-knowledge-graph/concepts/汽车保险.html" class="nav-link" title="汽车保险">汽车保险</a>
+    <a href="/auto-insurance-knowledge-graph/concepts/理赔.html" class="nav-link" title="理赔">理赔</a>
+    <a href="/auto-insurance-knowledge-graph/concepts/监管合规.html" class="nav-link" title="监管合规">监管合规</a>
+    <a href="/auto-insurance-knowledge-graph/concepts/精算定价.html" class="nav-link" title="精算定价">精算定价</a>
+    <a href="/auto-insurance-knowledge-graph/concepts/费率因子.html" class="nav-link" title="费率因子">费率因子</a>
+    <a href="/auto-insurance-knowledge-graph/concepts/车损险.html" class="nav-link" title="车损险">车损险</a>
+    <a href="/auto-insurance-knowledge-graph/concepts/车辆定损.html" class="nav-link" title="车辆定损">车辆定损</a>
+  </div>
+</div>
+<div class="nav-group open">
+  <div class="nav-group-title"><span class="caret"></span>产品<span class="badge">12</span></div>
+  <div class="nav-group-items">
+    <a href="/auto-insurance-knowledge-graph/products/不计免赔率特约险.html" class="nav-link" title="不计免赔率特约险">不计免赔率特约险</a>
+    <a href="/auto-insurance-knowledge-graph/products/交强险.html" class="nav-link" title="交强险">交强险</a>
+    <a href="/auto-insurance-knowledge-graph/products/全车盗抢险.html" class="nav-link" title="全车盗抢险">全车盗抢险</a>
+    <a href="/auto-insurance-knowledge-graph/products/新能源车专属险.html" class="nav-link" title="新能源车专属险">新能源车专属险</a>
+    <a href="/auto-insurance-knowledge-graph/products/机动车损失险.html" class="nav-link active" title="机动车损失险">机动车损失险</a>
+    <a href="/auto-insurance-knowledge-graph/products/涉水险.html" class="nav-link" title="涉水险">涉水险</a>
+    <a href="/auto-insurance-knowledge-graph/products/玻璃单独破碎险.html" class="nav-link" title="玻璃单独破碎险">玻璃单独破碎险</a>
+    <a href="/auto-insurance-knowledge-graph/products/第三者责任险.html" class="nav-link" title="第三者责任险">第三者责任险</a>
+    <a href="/auto-insurance-knowledge-graph/products/自燃损失险.html" class="nav-link" title="自燃损失险">自燃损失险</a>
+    <a href="/auto-insurance-knowledge-graph/products/车上人员责任险.html" class="nav-link" title="车上人员责任险">车上人员责任险</a>
+    <a href="/auto-insurance-knowledge-graph/products/车身划痕损失险.html" class="nav-link" title="车身划痕损失险">车身划痕损失险</a>
+    <a href="/auto-insurance-knowledge-graph/products/驾乘意外险.html" class="nav-link" title="驾乘意外险">驾乘意外险</a>
+  </div>
+</div>
+<div class="nav-group">
+  <div class="nav-group-title"><span class="caret"></span>公司<span class="badge">12</span></div>
+  <div class="nav-group-items">
+    <a href="/auto-insurance-knowledge-graph/companies/中国人寿财险.html" class="nav-link" title="中国人寿财险">中国人寿财险</a>
+    <a href="/auto-insurance-knowledge-graph/companies/人保财险.html" class="nav-link" title="人保财险">人保财险</a>
+    <a href="/auto-insurance-knowledge-graph/companies/众安在线.html" class="nav-link" title="众安在线">众安在线</a>
+    <a href="/auto-insurance-knowledge-graph/companies/大地保险.html" class="nav-link" title="大地保险">大地保险</a>
+    <a href="/auto-insurance-knowledge-graph/companies/天安财险.html" class="nav-link" title="天安财险">天安财险</a>
+    <a href="/auto-insurance-knowledge-graph/companies/太平洋产险.html" class="nav-link" title="太平洋产险">太平洋产险</a>
+    <a href="/auto-insurance-knowledge-graph/companies/平安产险.html" class="nav-link" title="平安产险">平安产险</a>
+    <a href="/auto-insurance-knowledge-graph/companies/比亚迪保险.html" class="nav-link" title="比亚迪保险">比亚迪保险</a>
+    <a href="/auto-insurance-knowledge-graph/companies/泰康在线.html" class="nav-link" title="泰康在线">泰康在线</a>
+    <a href="/auto-insurance-knowledge-graph/companies/英大泰和财险.html" class="nav-link" title="英大泰和财险">英大泰和财险</a>
+    <a href="/auto-insurance-knowledge-graph/companies/蔚来保险.html" class="nav-link" title="蔚来保险">蔚来保险</a>
+    <a href="/auto-insurance-knowledge-graph/companies/阳光产险.html" class="nav-link" title="阳光产险">阳光产险</a>
+  </div>
+</div>
+<div class="nav-group">
+  <div class="nav-group-title"><span class="caret"></span>人物<span class="badge">8</span></div>
+  <div class="nav-group-items">
+    <a href="/auto-insurance-knowledge-graph/people/吴焰.html" class="nav-link" title="吴焰">吴焰</a>
+    <a href="/auto-insurance-knowledge-graph/people/孔庆伟.html" class="nav-link" title="孔庆伟">孔庆伟</a>
+    <a href="/auto-insurance-knowledge-graph/people/李晓.html" class="nav-link" title="李晓">李晓</a>
+    <a href="/auto-insurance-knowledge-graph/people/王和.html" class="nav-link" title="王和">王和</a>
+    <a href="/auto-insurance-knowledge-graph/people/缪建民.html" class="nav-link" title="缪建民">缪建民</a>
+    <a href="/auto-insurance-knowledge-graph/people/郝演苏.html" class="nav-link" title="郝演苏">郝演苏</a>
+    <a href="/auto-insurance-knowledge-graph/people/陈东升.html" class="nav-link" title="陈东升">陈东升</a>
+    <a href="/auto-insurance-knowledge-graph/people/马明哲.html" class="nav-link" title="马明哲">马明哲</a>
+  </div>
+</div>
+<div class="nav-group">
+  <div class="nav-group-title"><span class="caret"></span>素材<span class="badge">0</span></div>
+  <div class="nav-group-items">
+  </div>
+</div>
+
+  </div>
+</aside>
+<main class="main has-backlinks">
+<div class="main-content article"><div class="meta"><span class="type-badge type-产品">产品</span></div>
+<h1 id="_1">机动车损失险</h1>
+<h2 id="_2">基本概念</h2>
+<p><strong>机动车损失险</strong>（简称<strong>车损险</strong>）是<a href="/auto-insurance-knowledge-graph/concepts/商业三者险.html">商业车险</a>的主险之一，保障被保险车辆因保险事故造成的车辆损失。车损险是车险中<strong>使用频率最高</strong>的险种，覆盖日常驾驶中的绝大部分车辆损失风险。</p>
+<h2 id="2020">2020年综合改革重大变化</h2>
+<h3 id="_3">改革背景</h3>
+<p>2020年9月19日，银保监会实施<strong>车险综合改革</strong>，车损险经历了重大变革，将此前需要单独投保的多个附加险<strong>整合并入车损险</strong>。</p>
+<h3 id="_4">并入的附加险</h3>
+<table>
+<thead>
+<tr>
+<th>原附加险</th>
+<th>保障内容</th>
+<th>并入后变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="/auto-insurance-knowledge-graph/products/全车盗抢险.html">全车盗抢险</a></td>
+<td>整车被盗、抢夺、抢劫损失</td>
+<td>自动获得保障</td>
+</tr>
+<tr>
+<td><a href="/auto-insurance-knowledge-graph/products/玻璃单独破碎险.html">玻璃单独破碎险</a></td>
+<td>挡风玻璃和车窗玻璃单独破碎</td>
+<td>自动获得保障</td>
+</tr>
+<tr>
+<td><a href="/auto-insurance-knowledge-graph/products/涉水险.html">涉水险</a></td>
+<td>发动机涉水损失</td>
+<td>自动获得保障</td>
+</tr>
+<tr>
+<td><a href="/auto-insurance-knowledge-graph/products/自燃损失险.html">自燃损失险</a></td>
+<td>车辆自燃损失</td>
+<td>自动获得保障</td>
+</tr>
+<tr>
+<td><a href="/auto-insurance-knowledge-graph/products/不计免赔率特约险.html">不计免赔率特约险</a></td>
+<td>消除免赔率</td>
+<td>自动获得保障</td>
+</tr>
+<tr>
+<td>无法找到第三方特约险</td>
+<td>无法找到第三方时全额赔付</td>
+<td>自动获得保障</td>
+</tr>
+<tr>
+<td>指定修理厂险</td>
+<td>可指定修理厂维修</td>
+<td>自动获得保障</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>综合改革后，车主无需再为上述风险逐一投保附加险，车损险一站式覆盖，<strong>简化了投保流程，降低了保费支出</strong>。</p>
+</blockquote>
+<h2 id="_5">保障范围</h2>
+<h3 id="_6">承保风险</h3>
+<p>改革后的车损险覆盖以下风险：</p>
+<p><strong>交通意外类</strong><br />
+- 碰撞、倾覆、坠落<br />
+- 火灾、爆炸<br />
+- 外界物体坠落、倒塌</p>
+<p><strong>自然灾害类</strong><br />
+- 暴风、龙卷风<br />
+- 雷击、雹灾、暴雨、洪水<br />
+- 地陷、冰陷、崖崩、雪崩、泥石流、滑坡</p>
+<p><strong>其他风险（并入后）</strong><br />
+- 盗抢损失<br />
+- 玻璃单独破碎<br />
+- 发动机涉水<br />
+- 车辆自燃<br />
+- 车身划痕（需额外投保<a href="/auto-insurance-knowledge-graph/products/车身划痕损失险.html">车身划痕损失险</a>）</p>
+<h3 id="_7">保额确定方式</h3>
+<table>
+<thead>
+<tr>
+<th>保额方式</th>
+<th>说明</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>新车购置价</td>
+<td>按新车同型号价格确定</td>
+<td>新车或准新车</td>
+</tr>
+<tr>
+<td>实际价值</td>
+<td>按车辆折旧后实际价值确定</td>
+<td>使用年限较长车辆</td>
+</tr>
+<tr>
+<td>协商价值</td>
+<td>投保人与保险公司协商确定</td>
+<td>特殊车辆</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_8">保费计算因素</h3>
+<pre><code>车损险保费 = 基准纯风险保费 × 无赔款优待系数 × 交通违法系数 × 自主定价系数
+</code></pre>
+<p>影响保费的主要因素：<br />
+- <strong>车辆购置价</strong>：车辆价格越高，保费越高<br />
+- <strong>车辆使用年限</strong>：折旧影响保额和保费<br />
+- <strong>出险记录</strong>：连续不出险享受折扣<br />
+- <strong>车型</strong>：零整比高的车型保费更高<br />
+- <strong>驾驶人年龄和性别</strong>：影响风险评估</p>
+<h2 id="_9">免赔条款</h2>
+<h3 id="_10">绝对免赔率</h3>
+<table>
+<thead>
+<tr>
+<th>事故情形</th>
+<th>免赔率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>负次要事故责任</td>
+<td>5%</td>
+</tr>
+<tr>
+<td>负同等事故责任</td>
+<td>10%</td>
+</tr>
+<tr>
+<td>负主要事故责任</td>
+<td>15%</td>
+</tr>
+<tr>
+<td>负全部事故责任</td>
+<td>20%</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>综改后车损险已内置<a href="/auto-insurance-knowledge-graph/products/不计免赔率特约险.html">不计免赔率特约险</a>，上述免赔率已自动覆盖。</p>
+</blockquote>
+<h3 id="_11">责任免除</h3>
+<p>以下情形保险公司<strong>不负责赔偿</strong>：</p>
+<ul>
+<li>地震及其次生灾害（部分公司已扩展承保）</li>
+<li>战争、军事冲突、恐怖活动</li>
+<li>核辐射、核污染</li>
+<li>驾驶人故意行为</li>
+<li>驾驶人饮酒、吸食毒品后驾车</li>
+<li>驾驶人无驾驶证或驾驶证被吊销期间</li>
+<li>被保险人或驾驶人的故意行为</li>
+<li>车辆自然磨损、朽蚀、腐蚀、故障</li>
+<li>车辆被盗窃、抢劫、抢夺期间造成的人身伤亡</li>
+</ul>
+<h2 id="_12">理赔流程</h2>
+<h3 id="_13">一般事故理赔</h3>
+<pre><code>事故发生 → 保护现场 → 拨打保险公司电话报案
+    → 查勘员现场查勘 → 车辆定损 → 确认维修方案
+    → 车辆维修 → 提交理赔材料 → 审核赔付 → 赔款到账
+</code></pre>
+<h3 id="_14">快速理赔</h3>
+<p>对于<strong>无人员伤亡、责任明确、损失金额较小</strong>的事故，可适用快速理赔：<br />
+- 拍照取证后快速撤离现场<br />
+- 通过APP或微信小程序在线报案<br />
+- 线上定损，快速赔付<br />
+- 部分小额案件可实现<strong>当日赔付</strong></p>
+<h3 id="_15">所需材料</h3>
+<ul>
+<li>驾驶证、行驶证复印件</li>
+<li>被保险人身份证</li>
+<li>银行账户信息</li>
+<li>事故责任认定书</li>
+<li>维修发票及清单</li>
+<li>车辆损失照片</li>
+</ul>
+<h2 id="_16">与其他险种关系</h2>
+<h3 id="_17">与<a href="/auto-insurance-knowledge-graph/products/交强险.html">交强险</a>的关系</h3>
+<p>交强险主要保障第三方损失，车损险保障<strong>本车损失</strong>，两者保障对象不同，互为补充。</p>
+<h3 id="_18">与<a href="/auto-insurance-knowledge-graph/products/第三者责任险.html">第三者责任险</a>的关系</h3>
+<table>
+<thead>
+<tr>
+<th>对比维度</th>
+<th>车损险</th>
+<th>第三者责任险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>保障对象</td>
+<td>本车车辆损失</td>
+<td>第三方人身和财产损失</td>
+</tr>
+<tr>
+<td>投保性质</td>
+<td>商业主险</td>
+<td>商业主险</td>
+</tr>
+<tr>
+<td>保额确定</td>
+<td>按车辆价值</td>
+<td>投保人自选（50万-1000万）</td>
+</tr>
+<tr>
+<td>使用频率</td>
+<td>较高</td>
+<td>中等</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_19">与<a href="/auto-insurance-knowledge-graph/products/新能源车专属险.html">新能源车专属险</a>的关系</h3>
+<p>新能源车可选择投保<a href="/auto-insurance-knowledge-graph/products/新能源车专属险.html">新能源车专属险</a>，该险种在车损险基础上增加了三电系统、充电桩等新能源车特有风险保障。</p>
+<h2 id="_20">投保建议</h2>
+<h3 id="_21">必须投保的情形</h3>
+<ul>
+<li><strong>新车</strong>：强烈建议投保，新车维修成本高</li>
+<li><strong>贷款车辆</strong>：银行或金融机构通常要求投保</li>
+<li><strong>高端车辆</strong>：维修费用高昂，车损险必要</li>
+<li><strong>新手驾驶</strong>：出险概率相对较高</li>
+</ul>
+<h3 id="_22">可考虑不投保的情形</h3>
+<ul>
+<li>车龄超过10年、车辆实际价值很低</li>
+<li>车主驾驶经验丰富且愿意自担小损失</li>
+<li>车辆维修成本极低的老款车型</li>
+</ul>
+<h3 id="_23">保额选择建议</h3>
+<pre><code>推荐保额 = 车辆实际价值
+
+新车：按购置价投保
+旧车：按实际价值投保（可适当降低以节省保费）
+</code></pre>
+<h2 id="_24">常见误区</h2>
+<h3 id="_25">误区一：车损险保额越高赔得越多</h3>
+<p>错误。车损险赔偿以<strong>实际损失</strong>为限，不会超过车辆实际价值。保额过高只是多交保费。</p>
+<h3 id="_26">误区二：车辆所有损失都能赔</h3>
+<p>错误。自然磨损、机械故障、轮胎单独损坏等不在车损险保障范围内。</p>
+<h3 id="_27">误区三：综改后附加险都不用买了</h3>
+<p>大部分附加险已并入车损险，但<a href="/auto-insurance-knowledge-graph/products/车身划痕损失险.html">车身划痕损失险</a>等仍需单独投保。</p>
+<h2 id="_28">新能源车特殊考虑</h2>
+<p>新能源车的车损险需要注意：<br />
+- <strong>电池系统</strong>：<a href="/auto-insurance-knowledge-graph/products/新能源车专属险.html">新能源车专属险</a>提供更全面的三电保障<br />
+- <strong>维修成本</strong>：新能源车维修成本普遍较高<br />
+- <strong>自燃风险</strong>：电池自燃风险已在车损险保障范围内</p>
+<h2 id="_29">数据与趋势</h2>
+<ul>
+<li>综改后车损险平均保费<strong>下降约20%</strong></li>
+<li>保障范围<strong>扩大约50%</strong></li>
+<li>车损险投保率从综改前约75%提升至<strong>超过85%</strong></li>
+<li>小额案件平均理赔周期缩短至<strong>3个工作日</strong>以内</li>
+</ul>
+<h2 id="_30">相关条目</h2>
+<ul>
+<li><a href="/auto-insurance-knowledge-graph/products/交强险.html">交强险</a> — 法定强制保险</li>
+<li><a href="/auto-insurance-knowledge-graph/products/第三者责任险.html">第三者责任险</a> — 第三方损失保障</li>
+<li><a href="/auto-insurance-knowledge-graph/products/车上人员责任险.html">车上人员责任险</a> — 车内人员保障</li>
+<li><a href="/auto-insurance-knowledge-graph/products/全车盗抢险.html">全车盗抢险</a> — 已并入车损险</li>
+<li><a href="/auto-insurance-knowledge-graph/products/玻璃单独破碎险.html">玻璃单独破碎险</a> — 已并入车损险</li>
+<li><a href="/auto-insurance-knowledge-graph/products/涉水险.html">涉水险</a> — 已并入车损险</li>
+<li><a href="/auto-insurance-knowledge-graph/products/自燃损失险.html">自燃损失险</a> — 已并入车损险</li>
+<li><a href="/auto-insurance-knowledge-graph/products/不计免赔率特约险.html">不计免赔率特约险</a> — 已并入车损险</li>
+<li><a href="/auto-insurance-knowledge-graph/products/车身划痕损失险.html">车身划痕损失险</a> — 仍需单独投保</li>
+<li><a href="/auto-insurance-knowledge-graph/products/新能源车专属险.html">新能源车专属险</a> — 新能源车专属保障</li>
+<li><a href="/auto-insurance-knowledge-graph/companies/平安产险.html">平安产险</a> — AI定损技术领先</li>
+<li><a href="/auto-insurance-knowledge-graph/companies/人保财险.html">人保财险</a> — 最大车损险承保公司</li>
+</ul></div><aside class="backlinks-panel">
+  <div class="bl-panel-header">
+    <h3 class="bl-panel-title">链接到本页 <span class="bl-count">40</span></h3>
+    <div class="bl-panel-actions">
+      <button class="bl-action bl-expand-all">展开</button>
+      <button class="bl-action bl-collapse-all">折叠</button>
+    </div>
+  </div>
+  <div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">欢迎</span>
+    <span class="bl-mention-cat"></span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…解汽车保险：  - 汽车保险 — 了解车险的基本定义和分类 - 交强险 — 国家强制投保的基础险种 - 车损险 — 覆盖车辆自身损失的核心险种 - 商业三者险 — 保障对第三方的赔偿责任  ### 定价与技术  深入了解车…</div>
+    <a href="/auto-insurance-knowledge-graph/index.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">代位求偿</span>
+    <span class="bl-mention-cat">概念</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…调复杂 - 新能源车等新型案件的追偿标准不统一  ## 关联概念  - 理赔 — 代位求偿是理赔的延伸环节 - 车损险 — 代位求偿主要适用于车损险 - 交强险 — 交强险理赔中的追偿权 - 商业三者险 — 商业三者险理赔…</div>
+    <a href="/auto-insurance-knowledge-graph/concepts/代位求偿.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">偿付能力</span>
+    <span class="bl-mention-cat">概念</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…管理的重要工具 - 理赔 — 理赔成本直接影响偿付能力 - 监管合规 — 偿付能力是监管的核心要求 - 车损险 — 车损险业务的风险资本要求 - 商业三者险 — 三者险业务的风险资本要求 - 保险欺诈 — 欺诈损失…</div>
+    <a href="/auto-insurance-knowledge-graph/concepts/偿付能力.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">免赔额</span>
+    <span class="bl-mention-cat">概念</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…人自行承担的损失金额或比例。在汽车保险中，免赔额和免赔率是影响实际赔偿金额的重要因素。2020年车险综合改革后，车损险自动包含了不计免赔责任，但商业三者险和部分附加险仍存在免赔率的适用。理解免赔额的类型和作用，对于投保人合理选择保…</div>
+    <a href="/auto-insurance-knowledge-graph/concepts/免赔额.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">再保险</span>
+    <span class="bl-mention-cat">概念</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…险是偿付能力管理的核心工具 - 精算定价 — 再保险成本影响定价 - 理赔 — 大额理赔的再保摊回 - 车损险 — 车损险业务的再保险安排 - 商业三者险 — 三者险业务的再保险安排 - 监管合规 — 再保险的监管…</div>
+    <a href="/auto-insurance-knowledge-graph/concepts/再保险.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">商业三者险</span>
+    <span class="bl-mention-cat">概念</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…- 汽车保险 — 商业三者险是汽车保险的重要组成部分 - 交强险 — 商业三者险的前置赔偿基础 - 车损险 — 商业车险的另一核心主险 - 精算定价 — 商业三者险费率厘定的理论基础 - 费率因子 — 影响商业…</div>
+    <a href="/auto-insurance-knowledge-graph/concepts/商业三者险.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">核保</span>
+    <span class="bl-mention-cat">概念</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…直接影响理赔结果 - 偿付能力 — 核保质量影响偿付能力水平 - 监管合规 — 核保操作的合规要求 - 车损险 — 车损险的核保规则 - 商业三者险 — 商业三者险的核保规则 - 保险科技 — 推动核保技术升级</div>
+    <a href="/auto-insurance-knowledge-graph/concepts/核保.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">汽车保险</span>
+    <span class="bl-mention-cat">概念</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…，主要包括：  | 险种 | 保障范围 | 核心要点 | |------|---------|---------| | 车损险 | 本车损失 | 2020综改后整合了盗抢险、涉水险等 | | 商业三者险 | 第三者损失 | 保额从50万到…</div>
+    <a href="/auto-insurance-knowledge-graph/concepts/汽车保险.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">理赔</span>
+    <span class="bl-mention-cat">概念</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…理赔类型 | 适用险种 | 特点 | |---------|---------|------| | 车辆损失理赔 | 车损险 | 赔付本车维修费 | | 第三方责任理赔 | 交强险+商业三者险 | 赔付第三方损失 | | 人伤理…</div>
+    <a href="/auto-insurance-knowledge-graph/concepts/理赔.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">监管合规</span>
+    <span class="bl-mention-cat">概念</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…1. 交强险改革    - 限额大幅提升（总限额从12.2万提升至20万）    - 费率浮动范围不变  2. 车损险改革    - 整合附加险（盗抢、玻璃、涉水等并入主险）    - 自动包含不计免赔    - 保障范围显著扩大  3.…</div>
+    <a href="/auto-insurance-knowledge-graph/concepts/监管合规.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">精算定价</span>
+    <span class="bl-mention-cat">概念</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…-----|---------| | 车型 | 不同车型的维修成本、零整比差异 | 高 | | 新车购置价 | 直接影响车损险保额和赔付上限 | 高 | | 车龄 | 车辆折旧影响实际价值 | 中 | | 排量 | 与车辆性能和风险相关 | 中…</div>
+    <a href="/auto-insurance-knowledge-graph/concepts/精算定价.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">费率因子</span>
+    <span class="bl-mention-cat">概念</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…说明 | 影响险种 | |------|------|---------| | 新车购置价 | 含购置税的购车价格 | 车损险保额基准 | | 实际价值 | 扣除折旧后的价值 | 全损赔付上限 | | 市场指导价 | 厂商建议零售价 | 车型分档…</div>
+    <a href="/auto-insurance-knowledge-graph/concepts/费率因子.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">车损险</span>
+    <span class="bl-mention-cat">概念</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…，保障范围显著扩展。  ## 一、保障范围  ### 1.1 2020综改后的保障范围  2020年9月车险综合改革后，车损险整合了以下险种的保障责任：  | 整合前（需单独投保） | 整合后（自动包含在车损险中） | |------------…</div>
+    <a href="/auto-insurance-knowledge-graph/concepts/车损险.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">车辆定损</span>
+    <span class="bl-mention-cat">概念</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…- 维修成本区域差异 → 地区费率因子 ```  ## 关联概念  - 理赔 — 定损是理赔流程的核心环节 - 车损险 — 车损险理赔的核心定损对象 - 保险欺诈 — 定损环节的反欺诈识别 - 保险科技 — AI定损等新技…</div>
+    <a href="/auto-insurance-knowledge-graph/concepts/车辆定损.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">不计免赔率特约险</span>
+    <span class="bl-mention-cat">产品</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…而在理赔时获得全额赔付。  &gt; 重要说明：2020年9月19日车险综合改革后，不计免赔率特约险已并入机动车损失险和第三者责任险，投保主险即自动获得不计免赔保障，无需单独投保。  ## 免赔率机制  ### 什么是免赔率…</div>
+    <a href="/auto-insurance-knowledge-graph/products/不计免赔率特约险.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">交强险</span>
+    <span class="bl-mention-cat">产品</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…D -.-&gt;|不足部分| E ```  ## 相关条目  - 第三者责任险 — 交强险的重要补充 - 机动车损失险 — 车辆自身损失保障 - 车上人员责任险 — 车内人员保障 - 不计免赔率特约险 — 消除免赔率 -…</div>
+    <a href="/auto-insurance-knowledge-graph/products/交强险.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">全车盗抢险</span>
+    <span class="bl-mention-cat">产品</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…部件、附属设备丢失所需的合理修复费用。  &gt; 重要说明：2020年9月19日车险综合改革后，全车盗抢险已并入机动车损失险，不再作为独立附加险销售。本文档主要记录该险种的历史沿革及保障内容，供知识参考。  ## 历史沿革  ### 独立销…</div>
+    <a href="/auto-insurance-knowledge-graph/products/全车盗抢险.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">新能源车专属险</span>
+    <span class="bl-mention-cat">产品</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…标准 | 普通维修 | 考虑新能源车特殊性 |  ### 三大主险  新能源汽车损失保险 - 保障范围基本等同于机动车损失险 - 增加三电系统保障 - 增加充电相关风险保障  新能源汽车第三者责任保险 - 基本等同于第三者责任险…</div>
+    <a href="/auto-insurance-knowledge-graph/products/新能源车专属险.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">涉水险</span>
+    <span class="bl-mention-cat">产品</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…中争议最多、最容易产生理赔纠纷的险种之一。  &gt; 重要说明：2020年9月19日车险综合改革后，涉水险已并入机动车损失险，投保车损险即自动获得发动机涉水保障。综改后，"二次启动"导致的发动机损失也纳入保障范围，解决了长期以来的争议。…</div>
+    <a href="/auto-insurance-knowledge-graph/products/涉水险.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">玻璃单独破碎险</span>
+    <span class="bl-mention-cat">产品</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…（如石子击打、温差变化等）造成的。  &gt; 重要说明：2020年9月19日车险综合改革后，玻璃单独破碎险已并入机动车损失险，投保车损险即自动获得玻璃单独破碎保障。  ## 历史沿革  ### 独立销售时期（2020年前）  综改前，玻璃单…</div>
+    <a href="/auto-insurance-knowledge-graph/products/玻璃单独破碎险.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">第三者责任险</span>
+    <span class="bl-mention-cat">产品</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…| | 同等责任 | 10% | | 次要责任 | 5% |  &gt; 免赔率可通过投保不计免赔率特约险消除。综改后机动车损失险已内置不计免赔，但三者险的不计免赔通常需要确认是否已包含。  ### 绝对免赔额  部分条款设有每次事故绝对免赔额（通常…</div>
+    <a href="/auto-insurance-knowledge-graph/products/第三者责任险.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">自燃损失险</span>
+    <span class="bl-mention-cat">产品</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…运转摩擦起火引起的火灾造成的车辆损失。  &gt; 重要说明：2020年9月19日车险综合改革后，自燃损失险已并入机动车损失险，投保车损险即自动获得自燃保障。  ## 保障范围  ### 承保风险  | 风险类型 | 说明 | |------…</div>
+    <a href="/auto-insurance-knowledge-graph/products/自燃损失险.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">车上人员责任险</span>
+    <span class="bl-mention-cat">产品</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…] — 重要补充保障 - 交强险 — 不保障车上人员 - 第三者责任险 — 保障第三方而非车上人员 - 机动车损失险 — 车辆自身损失 - 不计免赔率特约险 — 消除免赔率 - 新能源车专属险 — 新能源车特殊条款 -…</div>
+    <a href="/auto-insurance-knowledge-graph/products/车上人员责任险.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">车身划痕损失险</span>
+    <span class="bl-mention-cat">产品</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…因无明显碰撞痕迹的划痕造成的损失。这是2020年车险综合改革后少数仍需单独投保的附加险之一。  划痕险与机动车损失险的区别在于：车损险保障因碰撞、刮擦等事故造成的车身损伤，而划痕险保障没有明显碰撞痕迹的车身表面划痕。  ## 保…</div>
+    <a href="/auto-insurance-knowledge-graph/products/车身划痕损失险.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">驾乘意外险</span>
+    <span class="bl-mention-cat">产品</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…推荐方案（跟人） | 500-1,200元 |  ## 与其他险种的搭配  ### 最佳搭配组合  ``` 交强险 + 机动车损失险 + 第三者责任险 + 车上人员责任险（基础） + 驾乘意外险（补充） = 完整保障方案 ```  ##…</div>
+    <a href="/auto-insurance-knowledge-graph/products/驾乘意外险.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">中国人寿财险</span>
+    <span class="bl-mention-cat">公司</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…约99% | | 增速 | 高于行业平均 |  ### 主要车险产品  - 交强险 — 市场份额稳步提升 - 机动车损失险 — 传统车险产品 - 第三者责任险 — 保额选择齐全 - 车上人员责任险 — 配合驾乘意外险 - [[…</div>
+    <a href="/auto-insurance-knowledge-graph/companies/中国人寿财险.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">人保财险</span>
+    <span class="bl-mention-cat">公司</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…服务车辆数 | 超过1.5亿辆 |  ### 主要车险产品  - 交强险 — 市场份额最大的交强险承保公司 - 机动车损失险 — 综改后车损险产品线完善 - 第三者责任险 — 保额档次齐全 - 车上人员责任险 — 保障灵活 -…</div>
+    <a href="/auto-insurance-knowledge-graph/companies/人保财险.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">众安在线</span>
+    <span class="bl-mention-cat">公司</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…上投保流程 - 智能定价 - 快速理赔 - 透明化服务  ### 主要车险产品  - 交强险 — 线上投保 - 机动车损失险 — 科技赋能定价 - 第三者责任险 — 灵活保额选择 - 驾乘意外险 — 场景化产品 - [[新能源车…</div>
+    <a href="/auto-insurance-knowledge-graph/companies/众安在线.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">大地保险</span>
+    <span class="bl-mention-cat">公司</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…0% | | 网点数量 | 全国超过1000个 |  ### 主要车险产品  - 交强险 — 基础车险产品 - 机动车损失险 — 传统车损险 - 第三者责任险 — 保额选择齐全 - 车上人员责任险 — 车内人员保障 - [[新能…</div>
+    <a href="/auto-insurance-knowledge-graph/companies/大地保险.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">天安财险</span>
+    <span class="bl-mention-cat">公司</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…线]] — 互联网保险公司 - 英大泰和财险 — 电网系保险 - 交强险 — 即使公司困境也需保障 - 机动车损失险 — 消费者核心关切</div>
+    <a href="/auto-insurance-knowledge-graph/companies/天安财险.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">太平洋产险</span>
+    <span class="bl-mention-cat">公司</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…8% | | 服务网点 | 全国超过2000个 |  ### 主要车险产品  - 交强险 — 重要承保公司 - 机动车损失险 — 传统优势产品 - 第三者责任险 — 保额选择丰富 - 车上人员责任险 — 保障灵活 - [[新能源…</div>
+    <a href="/auto-insurance-knowledge-graph/companies/太平洋产险.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">平安产险</span>
+    <span class="bl-mention-cat">公司</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…） | | 科技投入 | 年均超过100亿元 |  ### 主要车险产品  - 交强险 — 第二大承保公司 - 机动车损失险 — AI定损领先 - 第三者责任险 — 高保额产品丰富 - 车上人员责任险 — 搭配驾乘意外险 - […</div>
+    <a href="/auto-insurance-knowledge-graph/companies/平安产险.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">比亚迪保险</span>
+    <span class="bl-mention-cat">公司</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…减保障（创新尝试） - 充电桩保险 - OTA升级保障  ### 主要产品  - 交强险 — 基础强制保险 - 机动车损失险 — 比亚迪专属定价 - 第三者责任险 — 保额选择齐全 - 车上人员责任险 — 车内人员保障 - 新能…</div>
+    <a href="/auto-insurance-knowledge-graph/companies/比亚迪保险.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">泰康在线</span>
+    <span class="bl-mention-cat">公司</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…成本率 | 约108% | | 增速 | 较高 |  ### 主要车险产品  - 交强险 — 基础车险产品 - 机动车损失险 — 传统车损险 - 第三者责任险 — 保额选择齐全 - 驾乘意外险 — 健康+意外协同 - [[新能源…</div>
+    <a href="/auto-insurance-knowledge-graph/companies/泰康在线.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">英大泰和财险</span>
+    <span class="bl-mention-cat">公司</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…约102% | | 服务网络 | 依托国网网络 |  ### 主要车险产品  - 交强险 — 基础车险产品 - 机动车损失险 — 传统车损险 - 第三者责任险 — 保额选择齐全 - 新能源车专属险 — 重点发展方向 - 充电桩保…</div>
+    <a href="/auto-insurance-knowledge-graph/companies/英大泰和财险.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">蔚来保险</span>
+    <span class="bl-mention-cat">公司</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…- 驾驶行为提醒 - 预防性维护建议  ## 保险产品  ### 主要产品  - 交强险 — 基础强制保险 - 机动车损失险 — 蔚来专属定价（不含电池） - 第三者责任险 — 保额选择齐全 - 车上人员责任险 — 车内人员保障…</div>
+    <a href="/auto-insurance-knowledge-graph/companies/蔚来保险.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">阳光产险</span>
+    <span class="bl-mention-cat">公司</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…9% | | 网点数量 | 全国超过1500个 |  ### 主要车险产品  - 交强险 — 基础车险产品 - 机动车损失险 — 传统车损险 - 第三者责任险 — 保额选择齐全 - 车上人员责任险 — 车内人员保障 - [[新能…</div>
+    <a href="/auto-insurance-knowledge-graph/companies/阳光产险.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">保险产品索引</span>
+    <span class="bl-mention-cat">索引</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…辆必须投保，保障交通事故中第三方受害人的基本权益，2020年综改后责任限额大幅提升至20万元  ## 商业主险  2. 机动车损失险 — 赔偿被保险车辆因碰撞、倾覆、火灾、爆炸、自然灾害等原因造成的损失，2020年综改后已整合原有多个附加险责任 3.…</div>
+    <a href="/auto-insurance-knowledge-graph/index-pages/保险产品索引.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">核心概念索引</span>
+    <span class="bl-mention-cat">索引</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…种 2. 交强险 — 机动车交通事故责任强制保险，国家法律规定的强制投保险种，用于保障交通事故受害人权益 3. 车损险 — 机动车损失保险，赔偿被保险车辆因碰撞、倾覆、火灾、爆炸等原因造成的损失 4. 商业三者险 — 商业第三者责…</div>
+    <a href="/auto-insurance-knowledge-graph/index-pages/核心概念索引.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+<div class="bl-group">
+  <button class="bl-group-header">
+    <span class="bl-caret"></span>
+    <span class="bl-source-name">素材总览</span>
+    <span class="bl-mention-cat">索引</span>
+  </button>
+  <div class="bl-snippets">
+    <div class="bl-snippet">…[人物索引]] | 8位人物 |  ### 按维度浏览  产品维度 - 强制保险：交强险 - 商业主险：机动车损失险、第三者责任险、车上人员责任险 - 附加险：玻璃单独破碎险、车身划痕损失险、[[涉水险]…</div>
+    <a href="/auto-insurance-knowledge-graph/index-pages/素材总览.html" class="bl-go-link">查看原文 →</a>
+  </div>
+</div>
+
+</aside>
+
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.nav-group-title').forEach(function(el) {
+    el.addEventListener('click', function() {
+      this.parentElement.classList.toggle('open');
+    });
+  });
+
+  document.querySelectorAll('.bl-group-header').forEach(function(header) {
+    header.addEventListener('click', function() {
+      this.closest('.bl-group').classList.toggle('open');
+    });
+  });
+
+  var favBtn = document.getElementById('fav-btn');
+  var favPop = document.getElementById('fav-pop');
+  if (favBtn && favPop) {
+    var isMac = /Mac|iPhone|iPad/.test(navigator.platform);
+    var key = isMac ? '\u2318 + D' : 'Ctrl + D';
+    favPop.innerHTML =
+      '\u6309 <kbd>' + key + '</kbd> \u6536\u85cf\u672c\u9875\u5230\u6d4f\u89c8\u5668\u4e66\u7b7e' +
+      '<button class="fav-pop-copy" id="fav-pop-copy">\u590d\u5236\u672c\u9875\u94fe\u63a5</button>';
+
+    favBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      favPop.classList.toggle('show');
+    });
+    document.addEventListener('click', function(e) {
+      if (!favPop.contains(e.target) && e.target !== favBtn) {
+        favPop.classList.remove('show');
+      }
+    });
+
+    var copyBtn = document.getElementById('fav-pop-copy');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        navigator.clipboard.writeText(window.location.href).then(function() {
+          copyBtn.textContent = '\u2713 \u5df2\u590d\u5236';
+          copyBtn.classList.add('copied');
+          setTimeout(function() {
+            copyBtn.textContent = '\u590d\u5236\u672c\u9875\u94fe\u63a5';
+            copyBtn.classList.remove('copied');
+          }, 1500);
+        });
+      });
+    }
+  }
+
+  document.querySelectorAll('.bl-expand-all').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      this.closest('.backlinks-panel').querySelectorAll('.bl-group').forEach(function(g) {
+        g.classList.add('open');
+      });
+    });
+  });
+  document.querySelectorAll('.bl-collapse-all').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      this.closest('.backlinks-panel').querySelectorAll('.bl-group').forEach(function(g) {
+        g.classList.remove('open');
+      });
+    });
+  });
+});
+</script>
+</body>
+</html>
